@@ -1,0 +1,43 @@
+/* Flex utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-between { justify-content: space-between; }
+.flex-center { justify-content: center; align-items: center; }
+.flex-grow { flex-grow: 1; }
+
+/* Spacing */
+.p-10 { padding: 10px; }
+.m-10 { margin: 10px; }
+.mb-10 { margin-bottom: 10px; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+
+/* Border radius and shadow */
+.rounded { border-radius: 10px; }
+.rounded-sm { border-radius: 5px; }
+.shadow { box-shadow: 0 0 10px rgba(0, 0, 0, 0.7); }
+
+/* Background colors */
+.bg-dark { background-color: #333; }
+.bg-light { background-color: #4a4a4a; }
+.bg-muted { background-color: #3c3c3c; }
+.bg-success { background-color: #28a745; }
+.bg-danger { background-color: #dc3545; }
+.bg-primary { background-color: #007BFF; }
+.bg-secondary { background-color: #6c757d; }
+
+/* Text */
+.text-white { color: white; }
+.text-bold { font-weight: bold; }
+.text-center { text-align: center; }
+
+.hidden { display: none; }
+.search-highlight {
+  background-color: rgba(0, 247, 255, 0.2);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { background-color: rgba(0, 247, 255, 0.2); }
+  50% { background-color: rgba(0, 247, 255, 0.35); }
+}

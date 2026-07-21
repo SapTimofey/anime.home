@@ -1,0 +1,158 @@
+@font-face {
+    font-family: 'Sakurata';
+    src: url("SAKURATA.ttf");
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1c1c1c;
+    margin: 0;
+    color: #e0e0e0;
+}
+.text-two-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Анимация для фона с прямыми линиями */
+@keyframes stripesBackground {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+@keyframes stripesBackgroundRevers {
+    0% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0 0;
+    }
+}
+.container {
+    display: grid;
+/*    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);*/
+    position: sticky;
+    top: 0;
+    z-index: 10; /* чтобы контейнер был поверх других элементов */
+    backdrop-filter: blur(10px); /* размывает фон позади */
+}
+.container-background-1 {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+    background: url('zigzag.svg');
+    background-size: 100px; /* Adjust the size to your needs */
+    /*transform: rotate(-45deg);*/
+    mask-image: linear-gradient(60deg, black 33%, transparent 33%);
+    animation: stripesBackground 50s linear infinite;
+    border-radius: 20px;
+}
+.container-background-2 {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+    background: url('zigzag.svg');
+    background-size: 100px; /* Adjust the size to your needs */
+    /*transform: rotate(-45deg);*/
+    mask-image: linear-gradient(60deg, transparent 66%, black 33%);
+    animation: stripesBackground 150s linear infinite;
+    border-radius: 20px;
+}
+.container-background-3 {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+    background: url('zigzag.svg');
+    background-size: 100px; /* Adjust the size to your needs */
+    /*transform: rotate(-45deg);*/
+    mask-image: linear-gradient(60deg, transparent 33%, black 33%, black 66%, transparent 66%);
+    animation: stripesBackgroundRevers 150s linear infinite;
+    border-radius: 20px;
+}
+h1 {
+    text-align: center;
+    color: #f1f1f1;
+    z-index: 1;
+    font-family: 'Sakurata';
+}
+.wave-container {
+    width: 100%;
+    height: 110px; /* Высота контейнера под волну */
+    overflow: hidden;
+    position: relative; /* Нормальный поток документа */
+    z-index: 1; /* Волны выше фона, но ниже основного контента */
+}
+
+.wave-container.wave-top {
+    margin-bottom: -5px; /* Чуть-чуть убрать зазор между волной и контентом */
+}
+
+.wave-container.wave-bottom {
+    margin-top: -5px;
+    transform: rotate(180deg);
+}
+
+.waves {
+    width: 100%;
+    height: 100%;
+}
+
+.parallax > use {
+    animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+@keyframes move-forever {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+
+/* Анимация для верхней волны */
+.wave-container.wave-top .waves use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+}
+.wave-container.wave-top .waves use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+}
+.wave-container.wave-top .waves use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+}
+.wave-container.wave-top .waves use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+/* Анимация для нижней волны */
+.wave-container.wave-bottom .waves use:nth-child(1) {
+    animation-delay: -5.5s;
+    animation-duration: 7s;
+}
+.wave-container.wave-bottom .waves use:nth-child(2) {
+    animation-delay: -8s;
+    animation-duration: 10s;
+}
+.wave-container.wave-bottom .waves use:nth-child(3) {
+    animation-delay: -10.5s;
+    animation-duration: 13s;
+}
+.wave-container.wave-bottom .waves use:nth-child(4) {
+    animation-delay: -15s;
+    animation-duration: 20s;
+}

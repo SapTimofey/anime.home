@@ -1,0 +1,48 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: mysql-container
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: anime_database
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--silent"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 10s
+    networks:
+      - my-network
+
+  app:
+    build: .
+    container_name: app-container
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: admin
+      DB_NAME: anime_database
+    command: ["node", "server.js"]
+    volumes:
+      - uploads:/app/uploads
+      - backups:/app/backups
+    networks:
+      - my-network
+
+volumes:
+  mysql-data:
+  uploads:
+  backups:
+
+networks:
+  my-network:
+    driver: bridge
