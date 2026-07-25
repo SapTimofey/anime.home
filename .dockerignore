@@ -1,2 +1,8 @@
 uploads/
 backups/
+.fleet/
+.idea/
+.vscode/
+.мусор/
+docs/
+readme_images/

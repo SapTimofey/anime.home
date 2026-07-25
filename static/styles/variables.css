@@ -1,0 +1,136 @@
+:root {
+    /* Основные цвета */
+    --color-modal-bg: #0a1220;
+    --color-bg: #030712;
+    --color-neon: #01f5d5;
+
+    --color-success: #2ecc71;
+    --color-warning: #ffaa00;
+    --color-danger: #ff0055;
+    --color-info: #00bfff;
+    --color-neutral: #9ca3af;
+
+    --color-opening: #4facfe;
+    --color-ending: #ff6b9d;
+    --color-rewatch: #a855f7;
+    --color-genre: #8b8ba8;
+    --color-theme: #c084a4;
+    --color-anime-link: #b7d7a8;
+    --color-gender-male: var(--color-opening);
+    --color-gender-female: var(--color-ending);
+    --color-gender-neutral: var(--color-neutral);
+
+    --color-primary: var(--color-neon);
+    --color-secondary: #64748b;
+    --color-destructive: var(--color-danger);
+
+    --color-diagram-1: var(--color-danger);
+    --color-diagram-2: var(--color-info);
+
+    --color-ongoing: var(--color-warning);
+    --color-released: var(--color-success);
+    --color-announcement: #8b5cf6;
+
+    --color-watch-none: var(--color-neutral);
+    --color-watch-active: var(--color-info);
+    --color-watch-complete: var(--color-success);
+    --color-film: var(--color-success);
+
+    /* RGB (для прозрачностей/теней через rgb(... / alpha)) */
+    --rgb-white: 255 255 255;
+    --rgb-black: 0 0 0;
+    --rgb-neutral: 120 120 120;
+
+    --color-neon-rgb: 1 245 213;
+    --color-danger-rgb: 255 0 85;
+    --color-bg-rgb: 3 7 18;
+
+    --color-success-rgb: 57 255 20;
+    --color-warning-rgb: 255 170 0;
+    --color-danger-rgb: 255 0 85;
+    --color-info-rgb: 0 191 255;
+    --color-neutral-rgb: 156 163 175;
+
+    --color-primary-rgb: var(--color-neon-rgb);
+    --color-secondary-rgb: var(--color-info-rgb);
+    --color-destructive-rgb: var(--color-danger-rgb);
+
+    /* Альфа уровни для прозрачностей */
+    --a-xxs: 0.02;
+    --a-xs: 0.05;
+    --a-sm: 0.08;
+    --a-md: 0.12;
+    --a-lg: 0.2;
+    --a-xl: 0.35;
+    --a-xxl: 0.6;
+    --a-xxxl: 0.8;
+
+    /* UI токены */
+    --bg-dark-blackout: rgb(var(--rgb-black) / var(--a-xxl));
+    
+    --ui-surface: rgb(var(--rgb-white) / var(--a-xxs));
+    --ui-surface-strong: rgb(var(--rgb-white) / var(--a-xs));
+
+    --ui-border: rgb(var(--rgb-white) / var(--a-sm));
+    --ui-border-strong: rgb(var(--rgb-white) / var(--a-md));
+
+    --ui-control-bg: rgb(var(--rgb-white) / var(--a-md));
+    --ui-control-border: rgb(var(--rgb-white) / var(--a-lg));
+    --ui-control-hover-bg: rgb(var(--color-neon-rgb) / var(--a-lg));
+    --ui-control-hover-border: rgb(var(--color-neon-rgb) / var(--a-xl));
+
+    /* control surfaces */
+    --control-bg: var(--ui-surface-strong);
+    --control-border: var(--ui-border);
+    --control-inset: inset 0 0 8px rgb(var(--rgb-black) / var(--a-xl));
+
+    /* focus / accent */
+    --control-accent-border: rgb(var(--color-neon-rgb) / var(--a-lg));
+    --control-accent-glow: 0 0 12px rgb(var(--color-neon-rgb) / var(--a-xxl));
+    --control-accent-inset: inset 0 0 12px rgb(var(--color-neon-rgb) / var(--a-lg));
+
+    /* error */
+    --control-error-border: rgb(var(--color-danger-rgb) / var(--a-lg));
+    --control-error-glow: 0 0 14px rgb(var(--color-danger-rgb) / var(--a-xxl));
+    --control-error-inset: inset 0 0 8px rgb(var(--color-danger-rgb) / var(--a-md));
+
+    /* Тексты */
+    --text-light: #e0e0e0;
+    --text-muted: #ccc;
+    --text-dim: #aaa;
+    --text-dimmer: #888;
+
+    /* Радиусы */
+    --radius-sm: 8px;
+    --radius-base: 10px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 40px;
+    --radius-xxl: 60px;
+
+    /* Отступы */
+    --padding-xxs: 5px;
+    --padding-xs: 10px;
+    --padding-sm: 15px;
+    --padding-md: 20px;
+    --padding-lg: 40px;
+
+    /* Тени */
+    --shadow-sm: 0 2px 8px rgb(var(--rgb-black) / var(--a-xl));
+    --shadow-md: 0 4px 12px rgb(var(--color-neon-rgb) / var(--a-lg));
+    --shadow-lg: 0 6px 20px rgb(var(--color-neon-rgb) / var(--a-xl));
+
+    /* Blur */
+    --blur-sm: blur(6px);
+    --blur-md: blur(10px);
+    --blur-lg: blur(20px);
+
+    /* Fonts */
+    --font-xs: 12px;
+    --font-sm: 14px;
+    --font-md: 16px;
+    --font-lg: 18px;
+    --font-xl: 22px;
+    --font-xxl: 28px;
+    --font-title: 32px;
+}

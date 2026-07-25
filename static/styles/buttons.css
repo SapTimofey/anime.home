@@ -1,31 +1,361 @@
-.btn {
-    padding: 10px;
-    border: none;
-    cursor: pointer;
-    display: block;
-    margin: 10px auto;
-    color: white;
-    border-radius: 10px;
-}
-.btn-success { background-color: #28a745; }
-.btn-danger { background-color: #dc3545; }
-.btn-primary { background-color: #007BFF; }
-.btn-danger:hover { background-color: #c82333; }
-.btn-success:hover { background-color: #218838; }
-.btn-primary:hover { background-color: #0056b3; }
+.neon-btn {
+    --current-color-rgb: var(--rgb-neutral);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    min-width: 120px;
 
-.action-button {
-    background: linear-gradient(90deg, #4facfe, #00f2fe);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 10px;
-    color: #ffffff;
-    font-size: 16px;
+    font-size: var(--font-sm);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
     cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 4px 12px rgba(0, 242, 254, 0.4);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: linear-gradient(
+        135deg, 
+        rgb(var(--current-color-rgb) / var(--a-lg)) 0%, 
+        rgb(var(--current-color-rgb) / var(--a-md)) 100%
+    );
+    color: var(--text-light);
+    border: 1px solid rgb(var(--current-color-rgb) / var(--a-xl));
+    box-shadow:
+        0 4px 15px rgb(var(--current-color-rgb) / var(--a-md)),
+        inset 0 1px 0 rgb(var(--current-color-rgb) / var(--a-md));
+    
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
-.action-button:hover {
+.neon-btn:not(:disabled):hover {
+    transform: translateY(-3px);
+    background: linear-gradient(
+        135deg,
+        rgb(var(--current-color-rgb) / var(--a-lg)) 0%,
+        rgb(var(--current-color-rgb) / var(--a-md)) 100%
+    );
+    box-shadow: 
+        0 8px 15px rgb(var(--current-color-rgb) / var(--a-lg)),
+        inset 0 1px 0 rgb(var(--current-color-rgb) / var(--a-md)),
+        0 0 10px rgb(var(--current-color-rgb) / var(--a-md));
+}
+.neon-btn:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow:
+        0 4px 15px rgb(var(--current-color-rgb) / var(--a-md)),
+        inset 0 1px 0 rgb(var(--current-color-rgb) / var(--a-md));
+    transition:
+        box-shadow 0.1s ease,
+        transform 0.1s ease;
+}
+.neon-btn:focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 2px;
+}
+.neon-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+.neon-btn.full-width {
+    width: 100%;
+    min-width: auto;
+    box-sizing: border-box;
+}
+.neon-btn.sm {
+    padding: 6px 10px;
+    font-size: var(--font-xs);
+}
+
+.neon-btn .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.neon-btn.primary:not(:disabled) {
+    --current-color-rgb: var(--color-primary-rgb);
+}
+.neon-btn.destructive:not(:disabled) {
+    --current-color-rgb: var(--color-destructive-rgb);
+}
+.neon-btn.secondary:not(:disabled) {
+    --current-color-rgb: var(--color-secondary-rgb);
+}
+
+.neon-circle-btn {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    
+    background: rgb(var(--rgb-black) / var(--a-md));
+    border: 1px solid rgb(var(--rgb-white) / var(--a-xl));
+    box-shadow: 
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 8px rgb(var(--color-neon-rgb) / var(--a-lg));
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.neon-circle-btn:hover {
+    transform: scale(1.1);
+}
+
+.neon-circle-btn:active {
+    transform: scale(0.95);
+}
+
+.neon-circle-btn svg {
+    width: 18px;
+    height: 18px;
+
+    stroke: currentColor;
+    stroke-width: 2;
+
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.neon-circle-btn:hover svg {
     transform: scale(1.05);
-    box-shadow: 0 6px 18px rgba(0, 242, 254, 0.6);
+}
+
+.neon-circle-btn.primary {
+    color: var(--color-primary);
+    border-color: rgb(var(--color-primary-rgb) / var(--a-xl));
+    box-shadow:
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 10px rgb(var(--color-primary-rgb) / var(--a-lg));
+}
+
+.neon-circle-btn.primary:hover {
+    box-shadow:
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 16px rgb(var(--color-primary-rgb) / var(--a-xxxl));
+}
+
+.neon-circle-btn.secondary {
+    color: var(--color-secondary);
+    border-color: rgb(var(--color-secondary-rgb) / var(--a-xl));
+    box-shadow: 
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 10px rgb(var(--color-secondary-rgb) / var(--a-lg));
+}
+
+.neon-circle-btn.secondary:hover {
+    box-shadow: 
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 16px rgb(var(--color-secondary-rgb) / var(--a-xxxl));
+}
+
+.neon-circle-btn.destructive {
+    color: var(--color-destructive);
+    border-color: rgb(var(--color-destructive-rgb) / var(--a-xl));
+    box-shadow: 
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 8px rgb(var(--color-destructive-rgb) / var(--a-lg));
+}
+
+.neon-circle-btn.destructive:hover {
+    box-shadow: 
+        inset 0 0 6px rgb(var(--rgb-black) / var(--a-xl)),
+        0 0 14px rgb(var(--color-destructive-rgb) / var(--a-xxxl));
+}
+
+.neon-circle-btn.sm {
+    width: 24px;
+    height: 24px;
+}
+
+.neon-circle-btn.lg {
+    width: 44px;
+    height: 44px;
+}
+
+.neon-circle-btn.sm svg {
+    width: 14px;
+    height: 14px;
+}
+
+.neon-circle-btn.lg svg {
+    width: 22px;
+    height: 22px;
+}
+.neon-check {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    padding: var(--padding-xs);
+    margin-left: 12px;
+
+    cursor: pointer;
+    user-select: none;
+
+    color: var(--text-dim);
+    font-size: var(--font-md);
+
+    border-radius: var(--radius-md);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* скрываем radio */
+.neon-check input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* вертикальный акцент */
+.neon-check::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 6px;
+    bottom: 6px;
+
+    width: 3px;
+    border-radius: 4px;
+
+    background: rgb(var(--color-neon-rgb) / var(--a-xl));
+
+    transition:
+        width 0.25s ease,
+        opacity 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* hover */
+.neon-check:hover {
+    background: var(--ui-surface-strong);
+    color: var(--text-light);
+}
+
+.neon-check:hover::before {
+    background: rgb(var(--color-neon-rgb) / var(--a-xxl));
+}
+
+/* checked */
+.neon-check:has(input:checked) {
+    background: rgb(var(--color-neon-rgb) / var(--a-sm));
+    color: var(--text-light);
+}
+
+.neon-check:has(input:checked)::before {
+    width: 6px;
+    background: var(--color-neon);
+    box-shadow:
+        0 0 10px rgb(var(--color-neon-rgb) / var(--a-xxxl)),
+        0 0 18px rgb(var(--color-neon-rgb) / var(--a-xxl));
+}
+.neon-checkbox {
+    text-align: center;
+    line-height: 1.2;
+    
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: break-word;
+    hyphens: auto;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 14px;
+    min-height: 40px;
+
+    cursor: pointer;
+    user-select: none;
+
+    font-size: var(--font-sm);
+    color: var(--text-dim);
+
+    border-radius: var(--radius-md);
+    border: 1px solid var(--ui-border);
+
+    background: var(--ui-surface);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.neon-checkbox input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* hover */
+.neon-checkbox:hover {
+    color: var(--text-light);
+    border-color: rgb(var(--color-neon-rgb) / var(--a-xl));
+}
+
+/* checked */
+.neon-checkbox:has(input:checked) {
+    color: var(--text-light);
+
+    background: rgb(var(--color-neon-rgb) / var(--a-sm));
+    border-color: var(--color-neon);
+
+    box-shadow: 
+        inset 0 0 0 1px rgb(var(--color-neon-rgb) / var(--a-xl)),
+        0 0 12px rgb(var(--color-neon-rgb) / var(--a-lg));
+}
+.neon-checkbox::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+
+    background: var(--color-neon);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.neon-checkbox:has(input:checked)::after {
+    opacity: 1;
+}
+
+.neon-checkbox.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.neon-checkbox.disabled:hover {
+    background: var(--ui-surface);
+    border-color: var(--ui-border);
+    color: var(--text-dim);
+}
+.neon-checkbox.disabled::after {
+    content: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="%238a8a8a" stroke-width="2"/><path d="M5 19L19 5" stroke="%238a8a8a" stroke-width="2"/></svg>');
+    background: none;
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
 }
